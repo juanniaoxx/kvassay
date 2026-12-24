@@ -12,7 +12,7 @@ class LruEvictor {
  public:
   LruEvictor(Dict& dict, Clock& clock, std::size_t max_memory_bytes);
 
-  /// 内存超限时执行淘汰，返回本轮淘汰数量。
+  /// 内存超限时执行淘汰，返回本轮淘汰数量；0 表示不限制内存。
   std::size_t evict_if_needed();
 
   static constexpr std::size_t kLruSample = 5;

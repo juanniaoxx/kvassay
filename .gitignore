@@ -1,0 +1,11 @@
+build/
+cmake-build-*/
+compile_commands.json
+.cache/
+*.o
+*.a
+*.so
+*.dSYM/
+.DS_Store
+*.log
+/tmp/

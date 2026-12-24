@@ -16,9 +16,9 @@ class SegmentManager {
 
   SegmentManager(std::string dir, std::size_t segment_bytes);
 
-  /// 关闭当前段并开新段，返回新段编号。
+  /// 创建下一个编号的空段，返回新段编号。
   Status roll(std::int64_t* new_id);
-  /// 启动恢复：找到最新 checkpoint，顺序重放其后的段。
+  /// 启动恢复：按编号顺序重放所有段；遇到半条记录时截断损坏的段尾。
   Status replay_tail(const ReplayFn& apply);
 
   static constexpr std::uint32_t kRecordMagic = 0x4B56434Fu;  ///< "KVCO"

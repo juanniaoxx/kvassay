@@ -30,6 +30,7 @@ add_library(kvcore_core STATIC
   src/core/storage/expire.cpp
   src/core/storage/evict.cpp
   src/core/persistence/wal.cpp
+  src/core/persistence/record.cpp
   src/core/persistence/segment.cpp
   src/core/metrics/metrics.cpp
 )

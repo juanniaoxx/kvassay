@@ -26,6 +26,9 @@ struct Command {
   Verb verb = Verb::kUnknown;
   std::vector<std::string> args;   ///< 不含命令名本身
   std::int64_t ttl_ms = -1;        ///< SET 的 EX/PX 选项，-1 表示不过期
+  /// WAL 中记录的绝对过期时刻（Unix 毫秒）；-1 表示不过期。
+  /// 入站命令只设置 ttl_ms，服务端落库前把它换算为这个字段。
+  std::int64_t expire_at_ms = -1;
 };
 
 [[nodiscard]] Verb verb_from(std::string_view name) noexcept;

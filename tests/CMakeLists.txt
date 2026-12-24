@@ -16,6 +16,7 @@ add_executable(kvcore_unit_tests
   unit/test_dict.cpp
   unit/test_decoder.cpp
   unit/test_expire.cpp
+  unit/test_metrics.cpp
   unit/test_net.cpp
   unit/test_wal.cpp
 )

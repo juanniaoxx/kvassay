@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible correctness or stability problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not expose credentials or private data, and do not report security issues publicly. See SECURITY.md.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      placeholder: output of `git rev-parse --short HEAD`
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Exact commands or a minimal script that triggers the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+    validations:
+      required: true

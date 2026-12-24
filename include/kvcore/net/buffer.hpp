@@ -11,6 +11,9 @@ namespace kvcore::net {
 /// 读缓冲：累积内核数据并提供可读区间，协议层只读不拷贝。
 class InputBuffer {
  public:
+  /// Append bytes from memory. Intended for parser tests and protocol adapters.
+  void append(std::string_view bytes);
+
   /// 循环 read 到 EAGAIN，返回本次新增的字节数。
   Status read_from(int fd);
 

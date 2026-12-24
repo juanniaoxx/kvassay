@@ -12,6 +12,7 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(kvcore_unit_tests
+  unit/test_base.cpp
   unit/test_dict.cpp
   unit/test_decoder.cpp
   unit/test_expire.cpp

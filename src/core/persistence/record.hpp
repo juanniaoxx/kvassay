@@ -16,9 +16,9 @@ namespace kvcore::persistence::detail {
 using ReplayCallback = std::function<void(const Command&)>;
 
 struct ScanOutcome {
-  std::size_t valid_bytes = 0;
-  std::size_t records = 0;
-  bool repair_needed = false;
+    std::size_t valid_bytes = 0;
+    std::size_t records = 0;
+    bool repair_needed = false;
 };
 
 /// A WAL segment file is a sequence of magic/len/crc/payload records.

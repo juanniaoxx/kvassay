@@ -3,7 +3,7 @@
 #
 # 为什么需要它：事件循环是 epoll ET（ARCHITECTURE.md 的 D1），macOS 只有 kqueue，
 # net/ 与 server/ 在宿主上编不过、跑不起来。所以逻辑层可以在 macOS 原生写单测，
-# 网络层与压测必须在 Linux 容器里跑。设计说明见 doces/DEV_ENV.md。
+# 网络层与压测必须在 Linux 容器里跑。设计说明见 docs/DEV_ENV.md。
 #
 # 用法：
 #   ./scripts/linux_dev.sh up                # 启动 colima + 构建镜像 + 创建容器
@@ -73,7 +73,7 @@ ensure_container() {
   # 外置盘 /Volumes/* 默认不在 colima 的挂载列表里，进来会是空目录。
   if ! docker exec "$CONTAINER" test -f /src/CMakeLists.txt; then
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
-    die "宿主目录没有挂进容器（/src 为空）。仓库在外置盘时需先配置 colima 挂载，见 doces/DEV_ENV.md 的「外置盘挂载」一节。"
+    die "宿主目录没有挂进容器（/src 为空）。仓库在外置盘时需先配置 colima 挂载，见 docs/DEV_ENV.md 的「外置盘挂载」一节。"
   fi
 }
 

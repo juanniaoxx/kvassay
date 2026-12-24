@@ -4,6 +4,7 @@
 #include <functional>
 #include <queue>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "kvcore/base/status.hpp"
@@ -52,6 +53,8 @@ class EventLoop {
   std::uint64_t next_timer_id_ = 1;
   std::unordered_map<int, EventCallback> callbacks_;
   std::priority_queue<Timer, std::vector<Timer>, LaterFirst> timers_;
+  std::unordered_set<std::uint64_t> cancelled_timers_;
+  int wakeup_fd_ = -1;
 };
 
 }  // namespace kvcore::net

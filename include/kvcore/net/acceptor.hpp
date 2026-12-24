@@ -22,13 +22,15 @@ class Acceptor {
   Status listen(int backlog = 128);
   void start(NewConnection on_new);
   void stop() noexcept;
+  /// 绑定到端口 0 后可读回内核实际分配的端口。
+  [[nodiscard]] std::uint16_t local_port() const noexcept { return port_; }
 
  private:
   void on_acceptable();
 
   EventLoop& loop_;
   const std::string host_;
-  const std::uint16_t port_;
+  std::uint16_t port_;
   int listen_fd_ = -1;
   NewConnection on_new_;
 };

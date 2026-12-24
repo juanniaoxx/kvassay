@@ -14,8 +14,10 @@ class EventLoop;
 class Connection {
  public:
   using CommandCallback = std::function<void(Connection&, const Command&)>;
+  using CloseCallback = std::function<void(int fd)>;
 
-  Connection(EventLoop& loop, int fd, CommandCallback on_command);
+  Connection(EventLoop& loop, int fd, CommandCallback on_command,
+             CloseCallback on_close = {});
   ~Connection();
   Connection(const Connection&) = delete;
   Connection& operator=(const Connection&) = delete;
@@ -28,12 +30,14 @@ class Connection {
   void on_event(std::uint32_t events);
   void on_readable();
   void on_writable();
+  void refresh_interest();
 
   EventLoop& loop_;
   const int fd_;
   InputBuffer input_;
   OutputBuffer output_;
   CommandCallback on_command_;
+  CloseCallback on_close_;
   bool closed_ = false;
 };
 

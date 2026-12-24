@@ -17,6 +17,9 @@ class InputBuffer {
   /// 循环 read 到 EAGAIN，返回本次新增的字节数。
   Status read_from(int fd);
 
+  /// 对端是否已有序关闭写方向。
+  [[nodiscard]] bool eof() const noexcept { return eof_; }
+
   /// 未消费的可读区间；下次 read_from 后失效。
   [[nodiscard]] std::string_view data() const noexcept {
     return std::string_view(buf_).substr(read_pos_);
@@ -27,6 +30,7 @@ class InputBuffer {
  private:
   std::string buf_;
   std::size_t read_pos_ = 0;
+  bool eof_ = false;
 };
 
 /// 写缓冲：非阻塞写遇到 EAGAIN 时保留剩余字节，等 EPOLLOUT 续写。

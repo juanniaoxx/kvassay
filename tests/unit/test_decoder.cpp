@@ -162,6 +162,8 @@ TEST(RespDecoder, ParsesSetExpiryOptions) {
 TEST(VerbNames, UnknownCommandsStayUnknown) {
   EXPECT_EQ(kvcore::verb_from("PING"), Verb::kPing);
   EXPECT_EQ(kvcore::verb_from("incr"), Verb::kIncr);
+  EXPECT_EQ(kvcore::verb_from("echo"), Verb::kEcho);
+  EXPECT_EQ(kvcore::verb_from("DBSIZE"), Verb::kDbsize);
   EXPECT_EQ(kvcore::verb_from("FLUSHALL"), Verb::kUnknown);
   EXPECT_EQ(kvcore::to_string(Verb::kGet), "GET");
   EXPECT_EQ(kvcore::to_string(Verb::kUnknown), "UNKNOWN");

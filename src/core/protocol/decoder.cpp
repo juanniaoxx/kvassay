@@ -83,6 +83,11 @@ bool equals_ignore_case(std::string_view lhs, std::string_view rhs) {
 }  // namespace
 
 DecodeResult RespDecoder::next(net::InputBuffer& in, Command& out) {
+  // redis-cli --pipe separates the payload from its trailing ECHO sentinel
+  // with an empty line. Redis ignores empty inline requests, so do the same.
+  while (!in.data().empty() && (in.data().front() == '\r' || in.data().front() == '\n')) {
+    in.consume(1);
+  }
   const std::string_view data = in.data();
   if (data.empty()) {
     return DecodeResult::kIncomplete;

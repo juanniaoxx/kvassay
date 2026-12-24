@@ -19,6 +19,8 @@ enum class Verb : std::uint8_t {
   kIncr,
   kScan,
   kInfo,
+  kDbsize,
+  kEcho,
   kUnknown,
 };
 

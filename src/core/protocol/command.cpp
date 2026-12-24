@@ -34,6 +34,8 @@ Verb verb_from(std::string_view name) noexcept {
   if (equals_ignore_case(name, "INCR")) return Verb::kIncr;
   if (equals_ignore_case(name, "SCAN")) return Verb::kScan;
   if (equals_ignore_case(name, "INFO")) return Verb::kInfo;
+  if (equals_ignore_case(name, "DBSIZE")) return Verb::kDbsize;
+  if (equals_ignore_case(name, "ECHO")) return Verb::kEcho;
   return Verb::kUnknown;
 }
 
@@ -59,6 +61,10 @@ std::string_view to_string(Verb verb) noexcept {
       return "SCAN";
     case Verb::kInfo:
       return "INFO";
+    case Verb::kDbsize:
+      return "DBSIZE";
+    case Verb::kEcho:
+      return "ECHO";
     case Verb::kUnknown:
       return "UNKNOWN";
   }
